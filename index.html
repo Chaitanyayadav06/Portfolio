@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chaitanya Yadav — Computer Science Student</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Chirp:wght@400;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --x-bg: #000000;
+      --x-surface: #0f0f0f;
+      --x-border: #2f3336;
+      --x-blue: #1d9bf0;
+      --x-blue-dim: #1a8cd8;
+      --x-white: #e7e9ea;
+      --x-muted: #71767b;
+      --x-hover: #16181c;
+      --x-pill: #1d1f23;
+      --x-green: #00ba7c;
+      --x-red: #f4212e;
+      --font-main: 'Chirp', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--x-bg);
+      color: var(--x-white);
+      font-family: var(--font-main);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+    }
+
+    /* Layout */
+    .layout {
+      display: flex;
+      width: 100%;
+      max-width: 1280px;
+    }
+
+    /* Left sidebar */
+    .sidebar-left {
+      width: 275px;
+      min-height: 100vh;
+      padding: 0 12px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .logo {
+      padding: 12px;
+      display: inline-flex;
+      margin-bottom: 4px;
+      cursor: pointer;
+    }
+
+    .logo svg { width: 30px; height: 30px; fill: var(--x-white); }
+
+    .nav { display: flex; flex-direction: column; gap: 4px; }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 12px;
+      border-radius: 9999px;
+      cursor: pointer;
+      transition: background 0.2s;
+      font-size: 20px;
+      font-weight: 400;
+      color: var(--x-white);
+      text-decoration: none;
+    }
+
+    .nav-item:hover { background: var(--x-hover); }
+    .nav-item.active { font-weight: 700; }
+
+    .nav-icon { width: 26px; height: 26px; flex-shrink: 0; }
+
+    .profile-pill {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px;
+      border-radius: 9999px;
+      cursor: pointer;
+      transition: background 0.2s;
+      margin-bottom: 12px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .profile-pill:hover { background: var(--x-hover); }
+
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--x-blue), #8b5cf6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .profile-info { flex: 1; min-width: 0; }
+    .profile-name { font-weight: 700; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .profile-handle { font-size: 15px; color: var(--x-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    /* Main feed */
+    .feed {
+      flex: 1;
+      border-left: 1px solid var(--x-border);
+      border-right: 1px solid var(--x-border);
+      min-height: 100vh;
+      max-width: 600px;
+    }
+
+    .feed-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(0,0,0,0.8);
+      backdrop-filter: blur(12px);
+      padding: 16px;
+      border-bottom: 1px solid var(--x-border);
+    }
+
+    .feed-header h1 { font-size: 20px; font-weight: 700; }
+    .feed-header p { font-size: 13px; color: var(--x-muted); }
+
+    /* Post / Tweet card */
+    .post {
+      display: flex;
+      gap: 12px;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--x-border);
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .post:hover { background: var(--x-hover); }
+
+    .post-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .post-body { flex: 1; min-width: 0; }
+
+    .post-header {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 4px;
+    }
+
+    .post-name { font-weight: 700; font-size: 15px; }
+    .post-handle { font-size: 15px; color: var(--x-muted); }
+    .post-time { font-size: 15px; color: var(--x-muted); }
+    .dot { color: var(--x-muted); }
+
+    .verified {
+      width: 18px; height: 18px;
+      background: var(--x-blue);
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .post-text {
+      font-size: 15px;
+      line-height: 1.5;
+      margin-bottom: 12px;
+      white-space: pre-line;
+    }
+
+    .post-text .hashtag { color: var(--x-blue); }
+    .post-text .mention { color: var(--x-blue); }
+
+    /* Project card inside post */
+    .project-card {
+      border: 1px solid var(--x-border);
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 12px;
+      transition: border-color 0.2s;
+    }
+
+    .project-card:hover { border-color: var(--x-muted); }
+
+    .project-banner {
+      height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: rgba(255,255,255,0.6);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-banner code {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      line-height: 1.8;
+    }
+
+    .project-meta {
+      padding: 12px;
+      border-top: 1px solid var(--x-border);
+    }
+
+    .project-site { font-size: 13px; color: var(--x-muted); }
+    .project-title { font-size: 15px; font-weight: 700; margin: 2px 0; }
+    .project-desc { font-size: 15px; color: var(--x-muted); }
+
+    /* Tech tags */
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .tag {
+      background: var(--x-pill);
+      color: var(--x-blue);
+      font-size: 13px;
+      font-family: var(--font-mono);
+      padding: 2px 10px;
+      border-radius: 9999px;
+      border: 1px solid #1d9bf022;
+    }
+
+    /* Post actions */
+    .post-actions {
+      display: flex;
+      justify-content: space-between;
+      max-width: 425px;
+    }
+
+    .action {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--x-muted);
+      font-size: 13px;
+      cursor: pointer;
+      padding: 4px;
+      border-radius: 9999px;
+      transition: color 0.2s, background 0.2s;
+    }
+
+    .action:hover { color: var(--x-blue); background: #1d9bf011; }
+    .action.like:hover { color: var(--x-red); background: #f4212e11; }
+    .action.repost:hover { color: var(--x-green); background: #00ba7c11; }
+
+    .action svg { width: 18px; height: 18px; }
+
+    /* Hero post — pinned */
+    .pinned-label {
+      font-size: 13px;
+      color: var(--x-muted);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px 0;
+    }
+
+    /* Thread connector */
+    .thread-line {
+      width: 2px;
+      background: var(--x-border);
+      flex-shrink: 0;
+      margin: 4px 0;
+      border-radius: 1px;
+      align-self: stretch;
+    }
+
+    .post.thread { border-bottom: none; }
+
+    /* Profile section */
+    .profile-header {
+      border-bottom: 1px solid var(--x-border);
+    }
+
+    .profile-banner {
+      height: 150px;
+      background: linear-gradient(135deg, #0f1923 0%, #0d1b35 40%, #0a1628 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .profile-banner::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 30px,
+        rgba(29, 155, 240, 0.04) 30px,
+        rgba(29, 155, 240, 0.04) 31px
+      );
+    }
+
+    .banner-code {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: rgba(29, 155, 240, 0.3);
+      line-height: 1.9;
+      padding: 16px;
+      text-align: center;
+      pointer-events: none;
+    }
+
+    .profile-info-section {
+      padding: 12px 16px 16px;
+    }
+
+    .profile-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 12px;
+    }
+
+    .profile-avatar-large {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      border: 4px solid var(--x-bg);
+      background: linear-gradient(135deg, var(--x-blue), #8b5cf6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      font-weight: 700;
+      margin-top: -40px;
+    }
+
+    .follow-btn {
+      background: var(--x-white);
+      color: #000;
+      border: none;
+      border-radius: 9999px;
+      padding: 8px 16px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: var(--font-main);
+      transition: background 0.2s;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .follow-btn:hover { background: #d7d9da; }
+
+    .profile-display-name { font-size: 20px; font-weight: 700; }
+    .profile-handle-large { font-size: 15px; color: var(--x-muted); margin-bottom: 12px; }
+
+    .profile-bio {
+      font-size: 15px;
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+
+    .profile-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 15px;
+      color: var(--x-muted);
+      margin-bottom: 12px;
+    }
+
+    .profile-meta a, .profile-meta span {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      color: var(--x-blue);
+      text-decoration: none;
+    }
+    
+    .profile-meta span {
+      color: var(--x-muted);
+    }
+
+    .profile-stats {
+      display: flex;
+      gap: 20px;
+      font-size: 15px;
+    }
+
+    .stat strong { font-weight: 700; color: var(--x-white); }
+    .stat span { color: var(--x-muted); }
+
+    /* Right sidebar */
+    .sidebar-right {
+      width: 350px;
+      padding: 0 16px;
+    }
+
+    .sidebar-sticky {
+      position: sticky;
+      top: 0;
+      padding-top: 12px;
+    }
+
+    .search-bar {
+      background: var(--x-surface);
+      border: 1px solid transparent;
+      border-radius: 9999px;
+      padding: 12px 16px;
+      width: 100%;
+      color: var(--x-white);
+      font-size: 15px;
+      font-family: var(--font-main);
+      outline: none;
+      transition: background 0.2s, border-color 0.2s;
+      margin-bottom: 12px;
+    }
+
+    .search-bar:focus {
+      background: var(--x-bg);
+      border-color: var(--x-blue);
+    }
+
+    .sidebar-card {
+      background: var(--x-surface);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .sidebar-card h2 { font-size: 20px; font-weight: 700; margin-bottom: 16px; }
+
+    .trending-item {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--x-border);
+      cursor: pointer;
+    }
+
+    .trending-item:last-child { border-bottom: none; }
+    .trending-item:hover .trending-topic { text-decoration: underline; }
+
+    .trending-cat { font-size: 13px; color: var(--x-muted); }
+    .trending-topic { font-size: 15px; font-weight: 700; }
+    .trending-count { font-size: 13px; color: var(--x-muted); margin-top: 2px; }
+
+    .who-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--x-border);
+    }
+
+    .who-item:last-child { border-bottom: none; }
+
+    .who-info { flex: 1; min-width: 0; }
+    .who-name { font-weight: 700; font-size: 15px; }
+    .who-handle { font-size: 13px; color: var(--x-muted); }
+
+    .follow-small {
+      background: var(--x-white);
+      color: #000;
+      border: none;
+      border-radius: 9999px;
+      padding: 6px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: var(--font-main);
+      flex-shrink: 0;
+    }
+
+    .who-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    /* Compose box at top of feed */
+    .compose {
+      display: flex;
+      gap: 12px;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--x-border);
+    }
+
+    .compose-input {
+      flex: 1;
+    }
+
+    .compose-placeholder {
+      font-size: 20px;
+      color: var(--x-muted);
+      padding: 8px 0;
+      margin-bottom: 12px;
+    }
+
+    .compose-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--x-border);
+      padding-top: 12px;
+    }
+
+    .compose-icons { display: flex; gap: 4px; }
+    .compose-icon {
+      color: var(--x-blue);
+      cursor: pointer;
+      padding: 8px;
+      border-radius: 50%;
+      transition: background 0.2s;
+    }
+
+    .compose-icon:hover { background: #1d9bf011; }
+    .compose-icon svg { width: 20px; height: 20px; }
+
+    .post-btn {
+      background: var(--x-blue);
+      color: #fff;
+      border: none;
+      border-radius: 9999px;
+      padding: 8px 20px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: var(--font-main);
+      transition: background 0.2s;
+      text-decoration: none;
+      display: inline-block;
+      text-align: center;
+    }
+
+    .post-btn:hover { background: var(--x-blue-dim); }
+
+    /* Banner gradient variations per project */
+    .banner-java { background: linear-gradient(135deg, #2b1100 0%, #4a2100 100%); }
+    .banner-python { background: linear-gradient(135deg, #0a1b2e 0%, #173250 100%); }
+    .banner-web { background: linear-gradient(135deg, #150020 0%, #2e0542 100%); }
+
+    /* Responsive */
+    @media (max-width: 1100px) { .sidebar-right { display: none; } }
+    @media (max-width: 700px) {
+      .sidebar-left { width: 72px; }
+      .nav-item span, .profile-info { display: none; }
+      .nav-item { justify-content: center; }
+      .logo { justify-content: center; }
+      .profile-pill { justify-content: center; }
+    }
+
+    /* Animations */
+    @keyframes fade-up {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .post { animation: fade-up 0.3s ease both; }
+    .post:nth-child(1) { animation-delay: 0s; }
+    .post:nth-child(2) { animation-delay: 0.05s; }
+    .post:nth-child(3) { animation-delay: 0.1s; }
+    .post:nth-child(4) { animation-delay: 0.15s; }
+    .post:nth-child(5) { animation-delay: 0.2s; }
+    .post:nth-child(6) { animation-delay: 0.25s; }
+    .post:nth-child(7) { animation-delay: 0.3s; }
+  </style>
+</head>
+<body>
+<div class="layout">
+
+  <nav class="sidebar-left">
+    <div>
+      <a href="#" class="logo">
+        <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.73-8.835L1.254 2.25H8.08l4.258 5.63zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+      </a>
+
+      <div class="nav">
+        <a href="#" class="nav-item">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.696L.622 8.807l1.06 1.696L3 9.679V19.5C3 20.881 4.119 22 5.5 22h13c1.381 0 2.5-1.119 2.5-2.5V9.679l1.318.824 1.06-1.696L12 1.696zM12 16.5c-1.933 0-3.5-1.567-3.5-3.5s1.567-3.5 3.5-3.5 3.5 1.567 3.5 3.5-1.567 3.5-3.5 3.5z"/></svg>
+          <span>Home</span>
+        </a>
+        <a href="#about" class="nav-item">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="7" r="4"/><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/></svg>
+          <span>About Me</span>
+        </a>
+        <a href="https://github.com/Chaitanyayadav06" target="_blank" class="nav-item">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+          <span>GitHub</span>
+        </a>
+        <a href="#projects" class="nav-item active">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>
+          <span>Projects</span>
+        </a>
+        <a href="#skills" class="nav-item">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          <span>Skills</span>
+        </a>
+        <a href="#education" class="nav-item">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          <span>Education</span>
+        </a>
+      </div>
+
+      <div style="margin-top: 16px; padding: 0 4px;">
+        <a href="mailto:placeholder@email.com" class="post-btn" style="width: 90%; font-size: 17px; padding: 16px;">Contact Me</a>
+      </div>
+    </div>
+
+    <a href="https://github.com/Chaitanyayadav06" target="_blank" class="profile-pill">
+      <div class="avatar">CY</div>
+      <div class="profile-info">
+        <div class="profile-name">Chaitanya Yadav</div>
+        <div class="profile-handle">@chaitanyayadav06</div>
+      </div>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="var(--x-muted)"><circle cx="12" cy="5" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="19" r="1.5"/></svg>
+    </a>
+  </nav>
+
+  <main class="feed">
+    <div id="about" class="profile-header">
+      <div class="profile-banner">
+        <div class="banner-code">
+          System.out.println("Hello World!");<br/>
+          def build_future(): return "Success"<br/>
+          SELECT * FROM skills WHERE passion = 'Tech';<br/>
+          &lt;html&gt;&lt;body&gt;Innovate.&lt;/body&gt;&lt;/html&gt;
+        </div>
+      </div>
+      <div class="profile-info-section">
+        <div class="profile-top">
+          <div class="profile-avatar-large">CY</div>
+          <a href="resume.pdf" target="_blank" class="follow-btn">Resume</a>
+        </div>
+        <div class="profile-display-name">Chaitanya Yadav
+          <span class="verified" style="vertical-align: middle; margin-left: 4px;">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="white"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>
+          </span>
+        </div>
+        <div class="profile-handle-large">@chaitanyayadav06</div>
+        <div class="profile-bio">Third-Year BTech Computer Science Student at Shah & Anchor Kutchhi Engineering College. Passionate about Software Development, Web Technologies, Data Science, AI, and Cloud Computing. Building things with Python, Java, and robust databases.</div>
+        <div class="profile-meta">
+          <span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="var(--x-muted)"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+            Mumbai, Maharashtra, India
+          </span>
+          <a href="https://github.com/Chaitanyayadav06" target="_blank">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+            github.com/Chaitanyayadav06
+          </a>
+          <a href="https://linkedin.com/in/placeholder" target="_blank">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.16-3.8c-1.1 0-1.83.58-2.15 1.16v-.97h-2.76c.04.85 0 8.91 0 8.91h2.76v-4.98c0-.27.02-.54.1-.73.22-.53.71-1.07 1.54-1.07 1.08 0 1.52.82 1.52 2.03v4.75h2.76M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.9h-2.8v8.9h2.8z"/></svg>
+            LinkedIn
+          </a>
+        </div>
+        <div class="profile-stats">
+          <div class="stat"><strong>10+</strong> <span>Projects</span></div>
+          <div class="stat"><strong>3rd Year</strong> <span>BTech</span></div>
+          <div class="stat"><strong>CS</strong> <span>Student</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="feed-header">
+      <div style="display: flex; gap: 0;">
+        <div style="flex: 1; text-align: center; padding: 16px; cursor: pointer; border-bottom: 3px solid var(--x-blue); font-weight: 700; font-size: 15px;">Projects</div>
+        <div style="flex: 1; text-align: center; padding: 16px; cursor: pointer; color: var(--x-muted); font-size: 15px; border-bottom: 1px solid var(--x-border);">Experience</div>
+        <div style="flex: 1; text-align: center; padding: 16px; cursor: pointer; color: var(--x-muted); font-size: 15px; border-bottom: 1px solid var(--x-border);">Certifications</div>
+      </div>
+    </div>
+
+    <div class="compose">
+      <div class="avatar">CY</div>
+      <div class="compose-input">
+        <div class="compose-placeholder">Building the next big thing...</div>
+        <div class="compose-actions">
+          <div class="compose-icons">
+            <div class="compose-icon">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.75 2H4.25C3.01 2 2 3.01 2 4.25v15.5C2 20.99 3.01 22 4.25 22h15.5c1.24 0 2.25-1.01 2.25-2.25V4.25C22 3.01 20.99 2 19.75 2zM4.25 3.5h15.5c.413 0 .75.337.75.75v9.676l-3.858-3.858c-.14-.14-.33-.22-.53-.22h-.003c-.2 0-.393.08-.532.224l-4.317 4.384-1.813-1.806c-.14-.14-.33-.22-.53-.22-.193-.03-.395.08-.535.227L3.5 17.642V4.25c0-.413.337-.75.75-.75zm-.744 16.28l5.418-5.534 6.282 6.254H4.25c-.402 0-.727-.322-.744-.72zm16.244.72h-2.42l-5.007-4.987 4.332-4.399 3.845 3.845V19.75c0 .413-.337.75-.75.75z"/></svg>
+            </div>
+            <div class="compose-icon">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M10.54 2.988a9.45 9.45 0 0 0-9.442 9.444 9.45 9.45 0 0 0 9.443 9.445 9.45 9.45 0 0 0 9.443-9.445 9.45 9.45 0 0 0-9.443-9.444zm.52 6.312l-.78-1.352C12.02 7.11 14.68 7.92 16.17 10l-1.04.6c-1.14-1.77-3.28-2.44-4.1-1.3zm-3.91 9.32c-2.62-1.52-3.51-4.87-1.98-7.5l1.04.6c-1.18 2.04-.49 4.63 1.56 5.82l-.62 1.08zm2.8.95l-.04-1.21c2.25-.11 4.27-1.47 4.84-3.54l1.17.31c-.73 2.63-3.17 4.3-5.97 4.44z"/></svg>
+            </div>
+          </div>
+          <a href="https://github.com/Chaitanyayadav06" target="_blank" class="post-btn">View GitHub</a>
+        </div>
+      </div>
+    </div>
+
+    <div id="projects"></div>
+
+    <div class="pinned-label">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M16 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V8l-5-5zm-1 2l4 4h-4V5zM5 19V5h8v4h4v10H5zm3-6h8v2H8zm0 3h6v2H8zm0-6h4v2H8z"/></svg>
+      Pinned Project
+    </div>
+    <div class="post">
+      <div class="post-avatar" style="background: linear-gradient(135deg, #1d9bf0, #8b5cf6);">CY</div>
+      <div class="post-body">
+        <div class="post-header">
+          <span class="post-name">Chaitanya Yadav</span>
+          <span class="verified"><svg width="10" height="10" viewBox="0 0 24 24" fill="white"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg></span>
+          <span class="post-handle">@chaitanyayadav06</span>
+          <span class="dot">·</span>
+          <span class="post-time">Recent</span>
+        </div>
+        <div class="post-text">Just finished developing a comprehensive <span class="hashtag">#RealEstate</span> Management System 🏠.
+
+Built a robust desktop application to handle property listings, client interactions, and transaction tracking. Implemented secure user authentication and optimized database queries to ensure smooth data retrieval. 
+
+Great learning experience connecting frontend UI with a relational database! 🧵</div>
+        <div class="project-card">
+          <div class="project-banner banner-java">
+            <code>
+              ResultSet rs = stmt.executeQuery("SELECT * FROM properties");<br/>
+              while(rs.next()) { displayListing(rs); }<br/>
+              // Secure Auth & Fast Queries
+            </code>
+          </div>
+          <div class="project-meta">
+            <div class="project-site">github.com · Chaitanyayadav06</div>
+            <div class="project-title">Real Estate Management System</div>
+            <div class="project-desc">Java Desktop Application coupled with MySQL. Features property CRUD operations, user authentication, and transaction logging.</div>
+          </div>
+        </div>
+        <div class="tags">
+          <span class="tag">Java</span>
+          <span class="tag">MySQL</span>
+          <span class="tag">DBMS</span>
+          <span class="tag">JDBC</span>
+        </div>
+        <div class="post-actions">
+          <div class="action"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+          <div class="action repost"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></div>
+          <div class="action like"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+          <div class="action"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="post">
+      <div class="post-avatar" style="background: linear-gradient(135deg, #00ba7c, #1d9bf0);">CY</div>
+      <div class="post-body">
+        <div class="post-header">
+          <span class="post-name">Chaitanya Yadav</span>
+          <span class="verified"><svg width="10" height="10" viewBox="0 0 24 24" fill="white"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg></span>
+          <span class="post-handle">@chaitanyayadav06</span>
+          <span class="dot">·</span>
+          <span class="post-time">Academic</span>
+        </div>
+        <div class="post-text">Developed a full-stack web application to monitor environmental data: Water Quality Tracking System 💧.
+
+Created an interactive dashboard using Flask and Folium to plot water quality metrics dynamically on a map. Data is stored securely in MySQL.
+
+Great step into <span class="hashtag">#WebDev</span> and data visualization!</div>
+        <div class="project-card">
+          <div class="project-banner banner-python">
+            <code>
+              @app.route('/map')<br/>
+              def show_map():<br/>
+              &nbsp;&nbsp;m = folium.Map(location=[19.0760, 72.8777])<br/>
+              &nbsp;&nbsp;return render_template('map.html', map=m)
+            </code>
+          </div>
+          <div class="project-meta">
+            <div class="project-site">github.com · Chaitanyayadav06</div>
+            <div class="project-title">Water Quality Tracking Platform</div>
+            <div class="project-desc">Python Flask backend with MySQL database integration. Uses Folium for dynamic geographical map rendering.</div>
+          </div>
+        </div>
+        <div class="tags">
+          <span class="tag">Python</span>
+          <span class="tag">Flask</span>
+          <span class="tag">MySQL</span>
+          <span class="tag">Folium</span>
+          <span class="tag">HTML/CSS</span>
+        </div>
+        <div class="post-actions">
+          <div class="action"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+          <div class="action repost"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></div>
+          <div class="action like"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+          <div class="action"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="post">
+      <div class="post-avatar" style="background: linear-gradient(135deg, #1d9bf0, #00ba7c);">CY</div>
+      <div class="post-body">
+        <div class="post-header">
+          <span class="post-name">Chaitanya Yadav</span>
+          <span class="verified"><svg width="10" height="10" viewBox="0 0 24 24" fill="white"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg></span>
+          <span class="post-handle">@chaitanyayadav06</span>
+          <span class="dot">·</span>
+          <span class="post-time">Academic</span>
+        </div>
+        <div class="post-text">Solving a real problem for students on campus: the Share Notes Application 📚.
+
+Created a centralized platform allowing peers to easily upload, categorize, and securely share academic notes and resources. Focus was on a clean UI and reliable database structure. <span class="hashtag">#JavaDevelopment</span></div>
+        <div class="project-card">
+          <div class="project-banner banner-java">
+            <code>
+              File note = new File(uploadPath);<br/>
+              db.saveResource(userId, courseId, note);<br/>
+              // Streamlined academic sharing
+            </code>
+          </div>
+          <div class="project-meta">
+            <div class="project-site">github.com · Chaitanyayadav06</div>
+            <div class="project-title">Share Notes Application</div>
+            <div class="project-desc">Java-based platform for educational resource sharing. Integrates a relational database for file metadata and user management.</div>
+          </div>
+        </div>
+        <div class="tags">
+          <span class="tag">Java</span>
+          <span class="tag">Database Design</span>
+          <span class="tag">OOP</span>
+        </div>
+        <div class="post-actions">
+          <div class="action"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+          <div class="action repost"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></div>
+          <div class="action like"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+          <div class="action"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="post">
+      <div class="post-avatar" style="background: linear-gradient(135deg, #f4212e, #ff7a00);">CY</div>
+      <div class="post-body">
+        <div class="post-header">
+          <span class="post-name">Chaitanya Yadav</span>
+          <span class="verified"><svg width="10" height="10" viewBox="0 0 24 24" fill="white"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg></span>
+          <span class="post-handle">@chaitanyayadav06</span>
+          <span class="dot">·</span>
+          <span class="post-time">Personal</span>
+        </div>
+        <div class="post-text">A fun weekend build: Location Mapping Utility 🗺️.
+
+Scripted a Python tool to process geographic coordinate datasets and generate dynamic HTML maps. Added interactive markers and customized tooltips to display localized information. <span class="hashtag">#Python</span> <span class="hashtag">#DataVisualization</span></div>
+        <div class="project-card">
+          <div class="project-banner banner-python">
+            <code>
+              import folium<br/>
+              map = folium.Map(location=[lat, lon], zoom_start=12)<br/>
+              folium.Marker([lat, lon], popup="Info").add_to(map)
+            </code>
+          </div>
+          <div class="project-meta">
+            <div class="project-site">github.com · Chaitanyayadav06</div>
+            <div class="project-title">Dynamic Location Mapping</div>
+            <div class="project-desc">Python script utilizing Folium to render interactive geographic maps from raw coordinate data, exported as HTML.</div>
+          </div>
+        </div>
+        <div class="tags">
+          <span class="tag">Python</span>
+          <span class="tag">Folium</span>
+          <span class="tag">Data Processing</span>
+        </div>
+        <div class="post-actions">
+          <div class="action"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+          <div class="action repost"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></div>
+          <div class="action like"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+          <div class="action"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="post">
+      <div class="post-avatar" style="background: linear-gradient(135deg, #8b5cf6, #f4212e);">CY</div>
+      <div class="post-body">
+        <div class="post-header">
+          <span class="post-name">Chaitanya Yadav</span>
+          <span class="verified"><svg width="10" height="10" viewBox="0 0 24 24" fill="white"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg></span>
+          <span class="post-handle">@chaitanyayadav06</span>
+          <span class="dot">·</span>
+          <span class="post-time">Current</span>
+        </div>
+        <div class="post-text">Just deployed my personal portfolio website (the one you're looking at!).
+
+Designed to mimic the X (Twitter) dark mode UI. Built entirely with vanilla web technologies to ensure lightweight performance and deep control over CSS styling and flexbox layouts. <span class="hashtag">#FrontendDev</span></div>
+        <div class="project-card">
+          <div class="project-banner banner-web">
+            <code>
+              &lt;main class="feed"&gt;<br/>
+              &nbsp;&nbsp;&lt;div class="post"&gt;...&lt;/div&gt;<br/>
+              &lt;/main&gt;<br/>
+              /* 100% Vanilla HTML/CSS */
+            </code>
+          </div>
+          <div class="project-meta">
+            <div class="project-site">github.com · Chaitanyayadav06</div>
+            <div class="project-title">Personal Developer Portfolio</div>
+            <div class="project-desc">Responsive, semantic HTML5, advanced CSS variables, Flexbox layouts, ensuring cross-device compatibility.</div>
+          </div>
+        </div>
+        <div class="tags">
+          <span class="tag">HTML5</span>
+          <span class="tag">CSS3</span>
+          <span class="tag">JavaScript</span>
+          <span class="tag">UI/UX Design</span>
+        </div>
+        <div class="post-actions">
+          <div class="action"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+          <div class="action repost"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></div>
+          <div class="action like"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+          <div class="action"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg></div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <aside class="sidebar-right">
+    <div class="sidebar-sticky">
+      <input class="search-bar" type="text" placeholder="🔍  Search profile" />
+
+      <div id="education" class="sidebar-card">
+        <h2>Education & Status</h2>
+        <div class="trending-item">
+          <div class="trending-cat">Degree</div>
+          <div class="trending-topic">BTech Computer Science</div>
+          <div class="trending-count">Currently in 3rd Year</div>
+        </div>
+        <div class="trending-item">
+          <div class="trending-cat">Institution</div>
+          <div class="trending-topic">Shah & Anchor Kutchhi Engineering College</div>
+          <div class="trending-count">Mumbai, Maharashtra</div>
+        </div>
+        <div class="trending-item">
+          <div class="trending-cat">Interest Area</div>
+          <div class="trending-topic">Web Dev, DBs & Cloud</div>
+          <div class="trending-count">Actively building projects</div>
+        </div>
+        <div class="trending-item">
+          <div class="trending-cat">Certifications</div>
+          <div class="trending-topic">Add Certificate Name</div>
+          <div class="trending-count">[Placeholder for certs]</div>
+        </div>
+      </div>
+
+      <div id="skills" class="sidebar-card">
+        <h2>Core Skills</h2>
+        <div class="who-item">
+          <div class="who-avatar" style="background: #1d3a1a; color: #00ba7c;">PY</div>
+          <div class="who-info">
+            <div class="who-name">Python & Data</div>
+            <div class="who-handle">Python · Flask · Folium · AI Basics</div>
+          </div>
+          <div class="follow-small" style="background: transparent; border: 1px solid var(--x-border); color: var(--x-white);">Strong</div>
+        </div>
+        <div class="who-item">
+          <div class="who-avatar" style="background: #0a1f35; color: #1d9bf0;">JV</div>
+          <div class="who-info">
+            <div class="who-name">Java Environment</div>
+            <div class="who-handle">Java · OOP · Desktop Apps</div>
+          </div>
+          <div class="follow-small" style="background: transparent; border: 1px solid var(--x-border); color: var(--x-white);">Strong</div>
+        </div>
+        <div class="who-item">
+          <div class="who-avatar" style="background: #1a1025; color: #8b5cf6;">DB</div>
+          <div class="who-info">
+            <div class="who-name">Databases</div>
+            <div class="who-handle">MySQL · DBMS Design</div>
+          </div>
+          <div class="follow-small" style="background: transparent; border: 1px solid var(--x-border); color: var(--x-white);">Proficient</div>
+        </div>
+        <div class="who-item">
+          <div class="who-avatar" style="background: #1a0d0d; color: #f4212e;">WD</div>
+          <div class="who-info">
+            <div class="who-name">Web Development</div>
+            <div class="who-handle">HTML · CSS · JavaScript</div>
+          </div>
+          <div class="follow-small" style="background: transparent; border: 1px solid var(--x-border); color: var(--x-white);">Proficient</div>
+        </div>
+        <div class="who-item">
+          <div class="who-avatar" style="background: #2a2a2a; color: #e7e9ea;">CS</div>
+          <div class="who-info">
+            <div class="who-name">CS Fundamentals</div>
+            <div class="who-handle">DSA · Git · GitHub</div>
+          </div>
+          <div class="follow-small" style="background: transparent; border: 1px solid var(--x-border); color: var(--x-white);">Solid</div>
+        </div>
+      </div>
+
+      <div style="font-size: 13px; color: var(--x-muted); line-height: 1.8; padding: 0 4px;">
+        <a href="mailto:placeholder@email.com" style="color: var(--x-muted); text-decoration: none; margin-right: 12px;">Email Me</a>
+        <a href="https://linkedin.com/in/placeholder" target="_blank" style="color: var(--x-muted); text-decoration: none; margin-right: 12px;">LinkedIn</a>
+        <a href="https://github.com/Chaitanyayadav06" target="_blank" style="color: var(--x-muted); text-decoration: none; margin-right: 12px;">GitHub</a><br/>
+        © 2026 Chaitanya Yadav. Built with Student Passion.
+      </div>
+    </div>
+  </aside>
+
+</div>
+</body>
+</html>
